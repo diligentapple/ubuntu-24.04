@@ -103,12 +103,29 @@ docker ps
 docker logs --tail 50 ubuntu
 ```
 
-## If you want to build and publish this image to your GHCR
+## Building other Ubuntu versions
+
+The Dockerfile accepts a build argument `UBUNTU_VERSION` (default `24.04`).
+A GitHub Actions workflow automatically builds and pushes the image to GHCR on every push to `main`.
+
+To build and push a different Ubuntu version, trigger the workflow manually from the **Actions** tab and enter the desired version (e.g. `22.04`, `20.04`).
+After the workflow runs you can pull it with:
 
 ```bash
+docker pull ghcr.io/diligentapple/ubuntu:22.04
+```
+
+### Build and publish manually
+
+```bash
+# Default (24.04)
 docker build -t ghcr.io/diligentapple/ubuntu:24.04 .
+
+# Other version
+docker build --build-arg UBUNTU_VERSION=22.04 -t ghcr.io/diligentapple/ubuntu:22.04 .
+
 echo <YOUR_GITHUB_TOKEN> | docker login ghcr.io -u diligentapple --password-stdin
-docker push ghcr.io/diligentapple/ubuntu:24.04
+docker push ghcr.io/diligentapple/ubuntu:22.04
 ```
 
 ## Useful operations
@@ -142,6 +159,9 @@ docker run -d \
 
 ```bash
 docker build -t ghcr.io/diligentapple/ubuntu:24.04 .
+
+# Or a different version:
+docker build --build-arg UBUNTU_VERSION=22.04 -t ghcr.io/diligentapple/ubuntu:22.04 .
 ```
 
 ## Security Notes
