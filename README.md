@@ -1,4 +1,4 @@
-# Ubuntu 24.04 VPS-like Docker Image
+# Ubuntu VPS-like Docker Image
 
 A minimal Ubuntu-based Docker image that behaves like a lightweight VPS for testing, development, and training.
 
@@ -21,7 +21,10 @@ docker run -d \
   -e SSH_PASSWORD='ubuntu!23' \
   ghcr.io/diligentapple/ubuntu:24.04
 ```
-
+or for other ubuntu versions:
+```bash
+ghcr.io/diligentapple/ubuntu:<version>
+```
 Then connect using:
 
 ```bash
